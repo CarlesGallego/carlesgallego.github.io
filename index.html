@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carles Gallego Portfolio</title>
+<meta name="description" content="Carles Gallego, Data Analyst en Barcelona: Python, SQL, Power BI, Tableau, IA y automatización.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,300;1,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE   playful but professional data-analyst portfolio, in the Behance portfolio style Carles chose, with lots of motion
+   IDEA    a printed analyst's portfolio: sticker cut-out portrait, pill tags, giant lowercase headings
+   PICTURE Carles cut out as a bust over a light-blue half-disc with floating tool badges; fanned phones for the case study
+   COLOUR  off-white paper #f5f5f1 with grain, ink #141414, bright blue #2563eb leads, light blue #c6dcff supports, navy #1e3a8a
+   TYPE    Montserrat 700-900, italic for accents + Inter for text
+   LAYOUT  hero centred: title across the top, portrait centre, quote left, stat right; phone: title, stat, portrait */
+:root{color-scheme:light;--bg:#f5f5f1;--ink:#141414;--mut:#55565d;--ac:#2563eb;--tint:#c6dcff;--deep:#1e3a8a;--blue:#2563eb;--dark:#1b1b1b;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:Montserrat,system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(44px,6vw,100px) max(5vw,16px)}
+.huge{font-size:clamp(54px,9vw,128px);font-weight:800;letter-spacing:-.055em;line-height:.92}
+.mid{font-size:clamp(46px,6vw,84px);font-weight:800;letter-spacing:-.055em;line-height:.95;margin-bottom:clamp(22px,3vw,34px)}
+.ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sp{background:currentColor;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.pill{display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px;padding:6px 16px;font:500 16px/1.25 Montserrat,sans-serif;white-space:nowrap;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:700 15px Montserrat,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px -14px #0008}
+.or{background:var(--ac);color:#fff}.white{background:#fff;color:var(--ink)}.dark{background:var(--ink);color:#fff}
+a:focus-visible,button:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+.prog{position:fixed;top:0;left:0;right:0;height:4px;z-index:50;background:var(--ac);transform-origin:0 50%;scale:0 1;pointer-events:none}
+@supports (animation-timeline:scroll()){.prog{animation:prog linear both;animation-timeline:scroll(root)}}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+@keyframes prog{to{scale:1 1}}
+@keyframes rv{from{opacity:0;translate:0 56px;scale:.97}}
+@keyframes up{from{opacity:0;transform:translateY(36px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes roll{to{transform:translateX(-50%)}}
+.dz,.sq,.spk{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:0}
+.dz{--len:80;display:inline-block;vertical-align:top;width:.5em;height:.55em;margin-left:.06em;stroke:var(--ac);stroke-width:5;transform:scaleX(-1)}
+.sq{--len:220;display:block;width:150px;height:20px;margin-top:6px;stroke:var(--ac);stroke-width:4}
+.spk{--len:140;position:absolute;width:clamp(30px,3.4vw,44px);height:auto;aspect-ratio:1;stroke:var(--ac);stroke-width:2.6}
+@supports (animation-timeline:view()){.dz,.sq,.spk{animation:drawV linear both;animation-timeline:view();animation-range:entry 15% cover 40%}}
+@keyframes drawV{from{stroke-dashoffset:var(--len)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18M6 17v-5M11 17V6M16 17v-8M20 17v-3"/></symbol>
+ <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+ <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></symbol>
+ <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10v4h3l7 5V5l-7 5H3zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.6 3.2 14.4 0 18M12 3c-3.2 3.6-3.2 14.4 0 18"/></symbol>
+ <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 17h5"/></symbol>
+ <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14.2 5M4 12a8 8 0 0 1 14.2-5M18.5 3v4h-4M5.5 21v-4h4"/></symbol>
+ <symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="16" rx="2"/><path d="M17 8h3v10a2 2 0 0 1-2 2M7 8h6M7 12h6M7 16h4"/></symbol>
+ <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+ <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+ <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v4a2 2 0 0 0 2 2H14"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+ <symbol id="i-medal" viewBox="0 0 24 24"><path d="M8 3l4 6 4-6"/><circle cx="12" cy="15" r="6"/><circle cx="12" cy="15" r="2.4"/></symbol>
+ <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v3M9 21h6M10 16h4v5h-4z"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a4.9 4.9 0 0 1 9-3 4.9 4.9 0 0 1 9 3c-2 4.6-9 9-9 9z"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <defs>
+  <linearGradient id="bt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef5ff"/><stop offset="1" stop-color="#a9c8ff"/></linearGradient>
+ </defs>
+ <symbol id="squig" viewBox="0 0 160 24"><path d="M4 14C16 4 26 4 38 14S60 24 72 14 94 4 106 14 128 24 140 14 152 6 156 8"/></symbol>
+ <symbol id="spark2" viewBox="0 0 40 40"><path d="M20 3C21.5 13 27 18.5 37 20C27 21.5 21.5 27 20 37C18.5 27 13 21.5 3 20C13 18.5 18.5 13 20 3Z"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+ <symbol id="q" viewBox="0 0 48 40"><path d="M0 40V24C0 10 8 2 20 0l2 6c-7 2-11 7-11 14h9v20zm26 0V24C26 10 34 2 46 0l2 6c-7 2-11 7-11 14h9v20z"/></symbol>
+ <symbol id="doo" viewBox="0 0 60 64"><path d="M54 30C40 25 22 26 6 32M47 15C39 8 30 4 19 2M52 46c-7 6-11 11-14 16"/></symbol>
+ <symbol id="sil" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet"><path d="M30 440c4-80 50-126 120-138h100c70 12 116 58 120 138z" fill="#26262b"/><rect x="168" y="236" width="64" height="76" rx="26" fill="#26262b"/><circle cx="200" cy="158" r="92" fill="#26262b"/></symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:#f5f5f1e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #0000000f;padding:10px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px}
+.logo{font:800 21px Montserrat,sans-serif;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:10px 14px;border-radius:999px;font:600 15px Montserrat,sans-serif;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.menu a:hover{background:#fff;color:var(--ac)}
+.menu li{flex:none}
+.menu .mob{display:none}
+.right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:#fff}
+.lang button{all:unset;cursor:pointer;font:700 13px Inter,sans-serif;padding:8px 12px;border-radius:999px;text-align:center}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.lang button:focus-visible{outline:3px solid var(--blue)}
+.hire{min-height:44px;padding:0 20px}
+@media(max-width:860px){.top .wrap{flex-wrap:wrap}.menu{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none;margin:0 -8px}.menu::-webkit-scrollbar{display:none}.menu a{padding:8px 12px;font-size:14px}}
+@media(max-width:440px){.hire{display:none}.menu .mob{display:block}.logo{font-size:19px}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#inicio">Carles Gallego</a>
+  <ul class="menu">
+   <li><a href="#sobre" data-en="About">Sobre mí</a></li>
+   <li><a href="#experiencia" data-en="Experience">Experiencia</a></li>
+   <li><a href="#habilidades" data-en="Skills">Habilidades</a></li>
+   <li><a href="#proyectos" data-en="Projects">Proyectos</a></li>
+   <li class="mob"><a href="#contacto" data-en="Contact">Contacto</a></li>
+  </ul>
+  <div class="right">
+   <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="l-es" aria-pressed="true">ES</button><button type="button" id="l-en" aria-pressed="false">EN</button></div>
+   <a class="btn dark hire" href="#contacto" data-en="Contact me">Contáctame</a>
+  </div>
+ </div>
+</header>
+
+<style>
+.hero{text-align:center;padding:clamp(26px,4vw,52px) max(5vw,16px) 0;position:relative;overflow-x:clip}
+.hello{display:inline-block;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 20px;font:600 15px Montserrat,sans-serif;margin-bottom:16px;animation:up .8s var(--ease) both}
+.hero h1{position:relative;display:inline-block;font-size:clamp(38px,6vw,80px);font-weight:700;letter-spacing:-.04em;line-height:1.04}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.ln{display:block;animation:up .9s .08s var(--ease) both}
+.l2{animation-delay:.2s}
+.doo{position:absolute;left:-.95em;top:.3em;width:.85em;height:.9em;fill:none;stroke:var(--ac);stroke-width:5;stroke-linecap:round;stroke-dasharray:80;animation:draw 1.2s .6s var(--ease) both}
+@keyframes draw{from{stroke-dashoffset:80}}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px) minmax(0,1fr);gap:24px;align-items:center;max-width:1240px;margin:clamp(10px,2vw,24px) auto 0}
+.quote{margin:0;text-align:left;justify-self:start;max-width:15em;animation:up .9s .45s var(--ease) both}
+.qg{width:46px;height:38px;fill:var(--ink);display:block;margin-bottom:12px}
+.quote p{margin:0;font:500 clamp(18px,1.7vw,23px)/1.4 Montserrat,sans-serif;color:#3a3b41;letter-spacing:-.01em}
+.side{animation:up .9s .55s var(--ease) both}
+.side b{display:block;font:800 clamp(30px,3.3vw,50px)/1 Montserrat,sans-serif;letter-spacing:-.04em}
+.side span{display:block;font:500 clamp(15px,1.4vw,19px)/1.35 Montserrat,sans-serif;color:#3a3b41;margin-top:10px}
+.pic{position:relative;aspect-ratio:1/1.02}
+.disc{position:absolute;left:-12%;right:-12%;bottom:0;aspect-ratio:2/1;border-radius:999px 999px 0 0;background:var(--tint);transform-origin:50% 100%;animation:grow 1.1s .15s var(--ease) both}
+@keyframes grow{from{transform:scale(.3);opacity:0}}
+.sil,.me{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:96%;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 -4px 0 #fff);animation:rise 1s .35s var(--ease) both}
+.sil{width:90%}
+.me{width:auto;height:92%;max-width:none;opacity:0}
+.has-photo .me{opacity:1}.has-photo .sil,.has-photo .try{display:none}
+@keyframes rise{from{opacity:0;transform:translate(-50%,60px)}}
+.bd{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:.45em;background:var(--ink);color:#fff;border-radius:999px;padding:.55em 1.1em;font:700 clamp(14px,1.55vw,21px)/1 Montserrat,sans-serif;white-space:nowrap;box-shadow:0 14px 28px -16px #000b}
+.bd .ic{color:var(--tint);stroke-width:2.4}
+.bd1{top:24%;left:-9%;animation:pop .6s .7s var(--ease) both,bob 4.2s 1.3s ease-in-out infinite}
+.bd2{top:11%;right:-7%;animation:pop .6s .8s var(--ease) both,bob 4.8s 1.4s ease-in-out infinite}
+.bd3{top:57%;left:-13%;animation:pop .6s .9s var(--ease) both,bob 5.2s 1.5s ease-in-out infinite}
+.bd4{top:67%;right:-10%;animation:pop .6s 1s var(--ease) both,bob 4.5s 1.6s ease-in-out infinite}
+.lgb{width:1.5em;height:1.5em;margin-left:-.4em;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.lgb img{width:70%;height:70%;object-fit:contain}
+.flo{position:absolute;z-index:3;width:clamp(44px,4.6vw,60px);aspect-ratio:1;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 14px 28px -14px #0007}
+.flo img{width:64%;height:64%;object-fit:contain}
+.fl1{top:1%;left:6%;animation:pop .6s 1.1s var(--ease) both,bob 5.6s 1.8s ease-in-out infinite}
+.fl2{top:36%;right:-4%;animation:pop .6s 1.2s var(--ease) both,bob 4.9s 1.9s ease-in-out infinite}
+@keyframes pop{from{opacity:0;transform:scale(.4) translateY(20px)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.try{position:absolute;z-index:4;left:50%;top:40%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:10px 18px;font:600 14px Inter,sans-serif;cursor:pointer;box-shadow:0 10px 24px -12px #0008;white-space:nowrap}
+.try .ic{width:18px;height:18px;color:var(--ac)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.switch{position:absolute;z-index:4;left:50%;bottom:clamp(14px,2.6vw,26px);transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:999px;background:#ffffffb8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid #fff;box-shadow:0 14px 30px -18px #0007;animation:fade .8s 1.1s both}
+.switch a{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 clamp(16px,2vw,24px);border-radius:999px;font:600 clamp(15px,1.4vw,18px) Montserrat,sans-serif;text-decoration:none;white-space:nowrap;color:#4a4a4f;transition:background .2s,color .2s}
+.switch a:hover{color:var(--ink)}
+.switch a.on{background:var(--ac);color:#fff}
+.switch .ic{width:16px;height:16px}
+@keyframes fade{from{opacity:0}}
+@media(max-width:1080px){.stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}.pic{order:1;grid-column:1/-1;width:min(100%,460px);margin:8px auto 0}}
+@media(max-width:760px){.doo{display:none}.bd1{left:-3%}.bd2{right:-2%}.bd3{left:-4%}.bd4{right:-3%}}
+@media(max-width:560px){.stage{grid-template-columns:1fr}.quote{display:none}.side b{font-size:26px}.side span{font-size:14px;margin-top:4px}.bd{font-size:13px}}
+</style>
+<section class="hero" id="inicio">
+ <span class="hello">hola · hello</span><br>
+ <h1><svg class="doo" aria-hidden="true"><use href="#doo"/></svg><span class="ln l1" data-en="I'm <em>Carles</em>,">Soy <em>Carles</em>,</span><span class="ln l2">Data Analyst</span></h1>
+ <div class="stage">
+  <blockquote class="quote">
+   <svg class="qg" aria-hidden="true"><use href="#q"/></svg>
+   <p data-en="I find what the data is saying and turn it into clear decisions.">Encuentro lo que dicen los datos y lo convierto en decisiones claras.</p>
+  </blockquote>
+  <div class="pic">
+   <div class="disc"></div>
+   <svg class="sil" aria-hidden="true"><use href="#sil"/></svg>
+   <img class="me" src="img/carles.webp" alt="Carles Gallego">
+   <label class="try"><input type="file" id="photo-in" class="vh" accept="image/*"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><span data-en="Try it with your photo">Prueba con tu foto</span></label>
+   <span class="bd bd1"><span class="lgb"><img src="img/logos/python.webp" alt=""></span>Python</span>
+   <span class="bd bd2"><span class="lgb"><img src="img/logos/powerbi.webp" alt=""></span>Power BI</span>
+   <span class="bd bd3"><span class="lgb"><img src="img/logos/sql.webp" alt=""></span>SQL</span>
+   <span class="bd bd4"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span data-en="AI">IA</span></span>
+   <span class="flo fl1"><img src="img/logos/excel.webp" alt="Excel"></span>
+   <span class="flo fl2"><img src="img/logos/tableau.webp" alt="Tableau"></span>
+   <nav class="switch" aria-label="Accesos"><a class="on" href="#proyectos">Portfolio <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#contacto" data-en="Contact me">Contáctame</a></nav>
+  </div>
+  <div class="side">
+   <b data-en="AI + ML">IA + ML</b>
+   <span data-en="Master in AI &amp; Machine Learning<br>EAE Business School · in progress">Máster en IA y Machine Learning<br>EAE Business School · en curso</span>
+  </div>
+ </div>
+</section>
+
+<style>
+.stats{background:var(--dark);color:#fff;padding:clamp(30px,4vw,52px) max(5vw,16px) clamp(40px,5vw,64px)}
+.stats ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}
+.stats li{display:flex;align-items:center;gap:14px}
+.stats b{flex:none;font:900 clamp(48px,5.6vw,84px)/.9 Montserrat,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stats span{font:500 15px/1.3 Inter,sans-serif;color:#cfcfcf;max-width:9.5em}
+.stats li+li::before{content:"";width:30px;height:30px;flex:none;background:var(--tint);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:spin 9s linear infinite}
+@media(max-width:960px){.stats ul{grid-template-columns:repeat(2,minmax(0,1fr))}.stats li::before{display:none}}
+@media(max-width:480px){.stats li{flex-direction:column;align-items:flex-start;gap:6px}}
+</style>
+<section class="stats" aria-label="Resumen">
+ <ul class="wrap">
+  <li class="rv"><b data-count="items">10</b><span data-en="projects &amp; work">proyectos y trabajos</span></li>
+  <li class="rv"><b data-count="tools">16</b><span data-en="tools I use">herramientas que uso</span></li>
+  <li class="rv"><b>03</b><span data-en="languages: Spanish, Catalan and English">idiomas: castellano, catalán e inglés</span></li>
+  <li class="rv"><b>01</b><span data-en="AI &amp; ML master's in progress">máster en IA y ML en curso</span></li>
+ </ul>
+</section>
+
+<style>
+.rclip{position:relative;z-index:3;overflow-x:clip;margin-top:-18px}
+.ribbon{width:104%;margin:0 -2%;background:#fff;border-block:1.5px solid var(--ink);transform:rotate(-2deg);overflow:hidden}
+.track{display:flex;width:max-content;animation:roll 40s linear infinite}
+.ribbon:hover .track{animation-play-state:paused}
+.track span{display:flex;align-items:center;gap:clamp(18px,2.2vw,34px);padding:10px clamp(18px,2.2vw,34px) 12px 0;font:700 clamp(26px,3.6vw,54px)/1.15 Montserrat,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.track i{width:.62em;height:.62em;flex:none;color:var(--ac)}
+</style>
+<div class="rclip"><div class="ribbon" aria-hidden="true"><div class="track">
+ <span>Data Analysis<i class="sp"></i>Python<i class="sp"></i>SQL<i class="sp"></i>Power BI<i class="sp"></i>Tableau<i class="sp"></i>Machine Learning<i class="sp"></i>Dashboards<i class="sp"></i>Excel<i class="sp"></i>Business Central<i class="sp"></i>AI Automation<i class="sp"></i></span>
+ <span>Data Analysis<i class="sp"></i>Python<i class="sp"></i>SQL<i class="sp"></i>Power BI<i class="sp"></i>Tableau<i class="sp"></i>Machine Learning<i class="sp"></i>Dashboards<i class="sp"></i>Excel<i class="sp"></i>Business Central<i class="sp"></i>AI Automation<i class="sp"></i></span>
+</div></div></div>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about h2{margin-bottom:clamp(20px,3vw,36px)}
+.about p{font-size:clamp(17px,1.35vw,19px);line-height:1.65;color:#3b3c42;max-width:62ch;margin:0 0 16px}
+.about u{text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:4px;text-underline-offset:5px;color:var(--ink);font-weight:700}
+.pic2{position:relative;aspect-ratio:1/1.08;overflow:hidden;border-radius:0 0 36px 36px}
+.disc2{position:absolute;width:115%;aspect-ratio:1;left:8%;top:34%;border-radius:50%;background:var(--tint)}
+.pic2 .sil,.pic2 .me{animation:none}
+.pic2 .me{height:88%}
+.pic2 .sil{height:92%}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}.pic2{width:min(100%,420px);justify-self:center}}
+</style>
+<section class="band about" id="sobre">
+ <div class="wrap">
+  <div class="rv">
+   <h2 class="huge"><span data-en="about">sobre mí</span><svg class="dz" aria-hidden="true"><use href="#doo"/></svg></h2>
+   <p data-en="I'm Carles, and I like finding what the data says and turning it into decisions. I'm doing the Master in AI &amp; Machine Learning for Business at EAE Business School, and I work with Excel, Power BI, Tableau, Python and SQL.">Me llamo Carles y me gusta encontrar lo que dicen los datos y convertirlo en decisiones. Estoy haciendo el Máster en IA y Machine Learning for Business en EAE Business School y trabajo con Excel, Power BI, Tableau, Python y SQL.</p>
+   <p data-en="<u>I already apply data and AI at work.</u> I run marketing at TCServi, a Microsoft Dynamics 365 Business Central partner, where I built an AI agent that finds companies and organises their data automatically. I also know how to use Business Central, the Microsoft ERP we work with."><u>Ya aplico datos e IA en mi trabajo.</u> Llevo el marketing de TCServi, una consultora partner de Microsoft Dynamics 365 Business Central, y allí creé un agente de IA que encuentra empresas y ordena sus datos de forma automática. Además, sé usar Business Central, el ERP de Microsoft con el que trabajamos.</p>
+   <p data-en="I come from communication: a degree in Interactive Communication at UAB and an internship at RTVE. I'm now looking for a junior Data Analyst role or an internship in the Barcelona area.">Vengo de la comunicación: Grado en Comunicación Interactiva en la UAB y prácticas en RTVE. Ahora busco un puesto de Data Analyst junior o prácticas en la zona de Barcelona.</p>
+  </div>
+  <div class="pic2 rv">
+   <div class="disc2"></div>
+   <svg class="sil" aria-hidden="true"><use href="#sil"/></svg>
+   <img class="me" src="img/carles.webp" alt="Carles Gallego">
+  </div>
+ </div>
+</section>
+
+<style>
+.duo{padding-top:0}
+.duo .card{position:relative}
+.duo .spk{top:clamp(22px,3vw,40px);right:clamp(22px,3vw,40px)}
+.duo .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:#fff;border:1px solid #ebe8e0;border-radius:36px;padding:clamp(24px,3.4vw,44px);box-shadow:0 30px 60px -40px #0000004d}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+.tl li{display:grid;grid-template-columns:68px minmax(0,1fr);gap:18px;position:relative}
+.tl:not(.plain) li:not(:last-child)::after{content:"";position:absolute;left:32px;top:80px;bottom:-24px;width:4px;border-radius:2px;background:var(--blue)}
+.lg{width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:800 17px Montserrat,sans-serif;letter-spacing:-.02em;color:#fff;box-shadow:0 10px 20px -12px #0007;transition:transform .35s var(--ease)}
+.tl li:hover .lg{transform:rotate(-8deg) scale(1.08)}
+.lgi{overflow:hidden;background:#fff}
+.lgi img{width:100%;height:100%;object-fit:cover}
+.lg-b{background:var(--blue)}.lg-d{background:var(--ink);font-size:14px}.lg-o{background:var(--deep)}.lg-p{background:var(--tint);color:var(--ink)}
+.tl h3{font-size:clamp(18px,1.6vw,21px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.tl p{margin:0;color:#3b3c42;font-size:15.5px}
+.tl .when{font-size:14px;color:var(--mut);margin:4px 0 8px}
+.langs2{margin-top:28px;padding-top:22px;border-top:1px solid #ebe8e0}
+.langs2 h3{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.lpills{display:flex;flex-wrap:wrap;gap:8px}
+.lpills .pill{font-size:15px;padding:6px 14px}
+.tag{display:inline-block;vertical-align:.15em;margin-left:6px;background:var(--ac);color:#fff;font:700 12.5px/1 Montserrat,sans-serif;padding:5px 11px;border-radius:999px;letter-spacing:0}
+@media(max-width:880px){.duo .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band duo" id="experiencia">
+ <div class="wrap">
+  <article class="card rv">
+   <svg class="spk" aria-hidden="true"><use href="#spark2"/></svg>
+   <h2 class="mid" data-en="experience">experiencia</h2>
+   <ol class="tl">
+    <li>
+     <span class="lg lgi"><img src="img/logos/tcservi.webp" alt="TCServi"></span>
+     <div>
+      <h3 data-en="TCServi · Marketing Specialist">TCServi · Responsable de Marketing</h3>
+      <p class="when" data-en="Present · Cardedeu (Barcelona) and Madrid">Actualidad · Cardedeu (Barcelona) y Madrid</p>
+      <p data-en="I run marketing for a Microsoft Dynamics 365 Business Central partner and bring data and AI into it: Claude Code automations, contact lists built from data, Mailchimp and Google Ads. I also know how to use Business Central.">Llevo el marketing de un partner de Microsoft Dynamics 365 Business Central y le aplico datos e IA: automatizaciones con Claude Code, listas de contactos creadas con datos, Mailchimp y Google Ads. Además, sé usar Business Central.</p>
+     </div>
+    </li>
+    <li>
+     <span class="lg lgi"><img src="img/logos/rtve.webp" alt="RTVE"></span>
+     <div>
+      <h3 data-en="RTVE · Ràdio 4 · Digital Writing Intern">RTVE · Ràdio 4 · Prácticas de redacción digital</h3>
+      <p class="when" data-en="Feb 2026 – Apr 2026">Feb 2026 – Abr 2026</p>
+      <p data-en="News, tweets and social content in Catalan and Spanish, using CMS BCube, Avid MediaCentral, Wildmoka and Audioclipping.">Noticias, tuits y contenido para redes en catalán y castellano, con CMS BCube, Avid MediaCentral, Wildmoka y Audioclipping.</p>
+     </div>
+    </li>
+   </ol>
+  </article>
+  <article class="card rv">
+   <h2 class="mid" data-en="education">formación</h2>
+   <ol class="tl plain">
+    <li>
+     <span class="lg lgi"><img src="img/logos/eae.webp" alt="EAE Business School"></span>
+     <div>
+      <h3>EAE Business School <span class="tag" data-en="Master's">Máster</span></h3>
+      <p class="when" data-en="2026 – 2027 · in progress">2026 – 2027 · en curso</p>
+      <p data-en="Master in AI &amp; Machine Learning for Business: machine learning, applied AI and AI agents. In Applied AI, I presented my own AI agent as a real case.">Máster en IA y Machine Learning for Business: machine learning, IA aplicada y agentes de IA. En IA Aplicada presenté mi propio agente de IA como caso real.</p>
+     </div>
+    </li>
+    <li>
+     <span class="lg lgi"><img src="img/logos/uab.webp" alt="Universitat Autònoma de Barcelona"></span>
+     <div>
+      <h3>Universitat Autònoma de Barcelona <span class="tag" data-en="Bachelor's">Grado</span></h3>
+      <p class="when">2022 – 2026</p>
+      <p data-en="Bachelor's in Interactive Communication. Final project: a real viral-content experiment on TikTok and Instagram.">Grado en Comunicación Interactiva. TFG: un experimento real de viralización en TikTok e Instagram.</p>
+     </div>
+    </li>
+   </ol>
+   <div class="langs2">
+    <h3 data-en="Languages">Idiomas</h3>
+    <div class="lpills"><span class="pill" data-en="Spanish">Castellano</span><span class="pill" data-en="Catalan">Catalán</span><span class="pill" data-en="English · intermediate">Inglés · nivel medio</span></div>
+   </div>
+  </article>
+ </div>
+</section>
+
+<style>
+.extra{padding-top:0}
+.extra .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.extra .mid{margin-bottom:16px}
+.extra p{font-size:18px;color:#3b3c42;max-width:44ch;margin:0}
+.stickers{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:4px 14px}
+.stickers .st1{grid-column:1/-1;justify-self:start}
+.stickers .arw{justify-self:end;transform:rotate(28deg)}
+.st1{display:inline-block;background:#fff;border-radius:16px;padding:14px 22px;font:800 clamp(26px,3vw,40px)/1.05 Montserrat,sans-serif;color:var(--blue);letter-spacing:-.03em;box-shadow:0 18px 30px -20px #0007;transform:rotate(-5deg);animation:wig 5s ease-in-out infinite}
+.arw{width:110px;height:56px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.st2{background:#fff;border-radius:20px;padding:0 0 12px;width:210px;text-align:center;box-shadow:0 18px 30px -20px #0007;transform:rotate(4deg);overflow:hidden;animation:wig2 6s ease-in-out infinite}
+.st2h{display:block;background:var(--blue);color:#fff;font:700 15px Montserrat,sans-serif;padding:8px}
+.st2 .big{width:60px;height:60px;color:var(--ac);margin:14px auto 6px;display:block;stroke-width:1.6}
+.st2 b{display:block;font:800 20px Montserrat,sans-serif;letter-spacing:-.02em}
+.st2l{display:block;font-size:14px;margin-top:2px}
+.st2l a{display:inline-block;padding:8px 4px;font-weight:600}
+@keyframes wig{50%{transform:rotate(-2deg) translateY(-6px)}}
+@keyframes wig2{50%{transform:rotate(7deg) translateY(-4px)}}
+@media(max-width:760px){.extra .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band extra">
+ <div class="wrap">
+  <div class="rv">
+   <h2 class="mid" data-en="and also">y además</h2>
+   <p data-en="I come from communication, so I know how to turn an analysis into a clear story for people who aren't technical. Numbers only help if the team understands them.">Vengo de la comunicación, así que sé convertir un análisis en una historia clara para quien no es técnico. Los números solo sirven si el equipo los entiende.</p>
+  </div>
+  <div class="stickers">
+   <span class="st1" data-en="Oh, I almost forgot!">¡Ah, se me olvidaba!</span>
+   <svg class="arw" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 44C34 10 70 6 104 26M92 14l14 12-17 6"/></svg>
+   <div class="st2">
+    <span class="st2h" data-en="My edge">Mi plus</span>
+    <svg class="ic big" aria-hidden="true"><use href="#i-chart"/></svg>
+    <b>Data storytelling</b>
+    <span class="st2l" data-en="Data + communication">Datos + comunicación</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.skills{padding-top:clamp(24px,3vw,48px)}
+.skills .wrap{position:relative;text-align:center}
+.skills h2{display:inline-flex;align-items:flex-start;gap:.06em}
+.st{width:.34em;height:.34em;margin-top:.08em;color:var(--ink);animation:spin 8s linear infinite}
+.dd{position:absolute;top:10px;width:clamp(50px,6vw,90px);height:clamp(54px,6.4vw,96px);fill:none;stroke:var(--ac);stroke-width:5;stroke-linecap:round}
+.dl{left:4%}.dr{right:4%;transform:scaleX(-1)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1040px;margin:clamp(24px,3vw,40px) auto 0}
+.pills.big .pill{font-size:clamp(16px,1.7vw,23px);padding:.4em 1em;cursor:default;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.pills.big .pill:hover{background:var(--ac);border-color:var(--ac);color:#fff;transform:translateY(-4px) rotate(-2deg)}
+@media(max-width:700px){.dd{display:none}}
+</style>
+<section class="band skills" id="habilidades">
+ <div class="wrap">
+  <svg class="dd dl" aria-hidden="true"><use href="#doo"/></svg>
+  <svg class="dd dr" aria-hidden="true"><use href="#doo"/></svg>
+  <h2 class="huge rv"><i class="sp st"></i><span data-en="skills">habilidades</span></h2>
+  <div class="pills big rv">
+   <span class="pill" data-en="Data analysis">Análisis de datos</span>
+   <span class="pill" data-en="Data cleaning">Limpieza de datos</span>
+   <span class="pill" data-en="Data visualisation">Visualización de datos</span>
+   <span class="pill">Dashboards</span>
+   <span class="pill">Python</span>
+   <span class="pill">SQL</span>
+   <span class="pill">Business Central (ERP)</span>
+   <span class="pill" data-en="Web data extraction">Extracción de datos web</span>
+   <span class="pill" data-en="AI automation">Automatización con IA</span>
+   <span class="pill" data-en="AI agents">Agentes de IA</span>
+   <span class="pill" data-en="Machine Learning (in training)">Machine Learning (en formación)</span>
+   <span class="pill">Data storytelling</span>
+  </div>
+ </div>
+</section>
+
+<style>
+.tools{padding-top:0}
+.tools .card{position:relative}
+.d3{position:absolute;top:clamp(12px,1.6vw,22px);right:clamp(20px,3vw,44px);width:clamp(84px,9vw,128px);aspect-ratio:1;perspective:700px;pointer-events:none}
+.pie{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(58deg);animation:spinz 16s linear infinite}
+.pie i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#1d4fc4 0 45%,#6f9fe0 0 70%,#152d6b 0 86%,#9db9e6 0);-webkit-mask:radial-gradient(circle,transparent 34%,#000 35%);mask:radial-gradient(circle,transparent 34%,#000 35%)}
+.pie i:nth-child(1){background:radial-gradient(circle at 30% 25%,#ffffff80,transparent 42%),conic-gradient(#2563eb 0 45%,#93c5fd 0 70%,#1e3a8a 0 86%,#c6dcff 0)}
+.pie i:nth-child(2){transform:translateZ(-2px)}.pie i:nth-child(3){transform:translateZ(-4px)}.pie i:nth-child(4){transform:translateZ(-6px)}
+.pie i:nth-child(5){transform:translateZ(-8px)}.pie i:nth-child(6){transform:translateZ(-10px)}.pie i:nth-child(7){transform:translateZ(-12px)}.pie i:nth-child(8){transform:translateZ(-14px)}
+@keyframes spinz{to{transform:rotateX(58deg) rotateZ(360deg)}}
+@media(max-width:600px){.d3{width:76px;top:-26px;right:10px}}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 28px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tiles .lo{background:#fff}
+.tiles img{width:68%;height:68%;object-fit:contain}
+.tiles .full{overflow:hidden;border:0}
+.tiles .full img{width:100%;height:100%;object-fit:cover}
+.tg li.two{grid-column:1/-1}
+.tiles span{width:62px;height:62px;border-radius:16px;background:#fff;border:1px solid #e9e6de;display:grid;place-items:center;transition:transform .35s var(--ease)}
+.tiles span:nth-child(1){color:var(--ac)}.tiles span:nth-child(2){color:var(--deep)}.tiles span:nth-child(3){color:var(--ink)}
+.tiles .ic{width:28px;height:28px}
+.tg:hover .tiles span{transform:translateY(-6px) rotate(-4deg)}
+.tg:hover .tiles span:nth-child(2){transition-delay:.06s}.tg:hover .tiles span:nth-child(3){transition-delay:.12s}.tg:hover .tiles span:nth-child(4){transition-delay:.18s}
+.cat{display:inline-block;background:#f1efe8;border-radius:999px;padding:7px 16px;font:600 14.5px Montserrat,sans-serif;margin-bottom:14px}
+.tg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+.tg li{position:relative;padding-left:18px;font-size:15.5px}
+.tg li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--ac)}
+@media(max-width:1020px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.tgrid{grid-template-columns:1fr}}
+</style>
+<section class="band tools" id="herramientas">
+ <div class="wrap">
+  <div class="card rv">
+   <div class="d3" aria-hidden="true"><div class="pie"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+   <h2 class="mid" data-en="tools">herramientas</h2>
+   <div class="tgrid">
+    <div class="tg">
+     <div class="tiles"><span class="lo" title="Excel"><img src="img/logos/excel.webp" alt="Excel"></span><span class="lo" title="Power BI"><img src="img/logos/powerbi.webp" alt="Power BI"></span><span class="lo" title="Tableau"><img src="img/logos/tableau.webp" alt="Tableau"></span></div>
+     <span class="cat" data-en="Analysis &amp; BI">Análisis y BI</span>
+     <ul><li>Excel</li><li>Power BI</li><li>Tableau</li><li>Datawrapper</li></ul>
+    </div>
+    <div class="tg">
+     <div class="tiles"><span class="lo" title="Python"><img src="img/logos/python.webp" alt="Python"></span><span class="lo" title="SQL"><img src="img/logos/sql.webp" alt="SQL"></span><span class="lo" title="Apify"><img src="img/logos/apify.webp" alt="Apify"></span></div>
+     <span class="cat" data-en="Code, AI &amp; web data">Código, IA y datos web</span>
+     <ul><li>Python</li><li>pandas</li><li>scikit-learn</li><li data-en="SQL (basic)">SQL (básico)</li><li>Claude Code</li><li>Apify</li><li>Zeeschuimer</li></ul>
+    </div>
+    <div class="tg">
+     <div class="tiles"><span class="lo" title="Business Central"><img src="img/logos/businesscentral.webp" alt="Microsoft Dynamics 365 Business Central"></span><span class="lo" title="SharePoint"><img src="img/logos/sharepoint.webp" alt="SharePoint"></span></div>
+     <span class="cat" data-en="ERP &amp; Microsoft 365">ERP y Microsoft 365</span>
+     <ul><li class="two">Business Central</li><li>SharePoint</li></ul>
+    </div>
+    <div class="tg">
+     <div class="tiles"><span title="Google Ads"><svg class="ic"><use href="#i-target"/></svg></span><span class="lo full" title="Mailchimp"><img src="img/logos/mailchimp.webp" alt="Mailchimp"></span><span class="lo" title="WordPress"><img src="img/logos/wordpress.webp" alt="WordPress"></span></div>
+     <span class="cat" data-en="Marketing &amp; web">Marketing y web</span>
+     <ul><li>Google Ads</li><li>Mailchimp</li><li>WordPress</li></ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.phead{background:var(--dark);color:#fff;padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.phead .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(18px,3vw,40px)}
+.iso{margin-left:auto;width:clamp(110px,17vw,240px);height:auto;filter:drop-shadow(0 24px 30px #0009);animation:bob 6s ease-in-out infinite}
+.iso .bar{transform-box:fill-box;transform-origin:50% 100%}
+@supports (animation-timeline:view()){.iso .bar{animation:barup linear both;animation-timeline:view();animation-range:entry 10% cover 35%}.iso .bar:nth-of-type(2){animation-range:entry 15% cover 40%}.iso .bar:nth-of-type(1){animation-range:entry 20% cover 45%}}
+@keyframes barup{from{transform:scaleY(0)}}
+.num{font:italic 300 clamp(90px,13vw,200px)/.8 Montserrat,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px #fff;font-variant-numeric:tabular-nums}
+.phead h2{font-size:clamp(46px,7.4vw,118px);font-weight:700;letter-spacing:-.055em;line-height:.95}
+.phead h2 em{font-style:italic;font-weight:800;color:var(--tint)}
+.phead p{flex-basis:100%;margin:12px 0 0;color:#bdbdbd;font-size:18px;max-width:56ch}
+</style>
+<section class="phead" id="proyectos">
+ <div class="wrap rv">
+  <span class="num" data-count="items">10</span>
+  <svg class="iso" viewBox="0 0 220 200" aria-hidden="true">
+   <polygon points="20,140 110,185 110,193 20,148" fill="#9fb0cc"/>
+   <polygon points="110,185 200,140 200,148 110,193" fill="#7d8fae"/>
+   <polygon points="110,95 200,140 110,185 20,140" fill="#eef3fb"/>
+   <g class="bar"><polygon points="123.5,32.25 141.5,41.25 141.5,133.25 123.5,124.25" fill="#2563eb"/><polygon points="141.5,41.25 159.5,32.25 159.5,124.25 141.5,133.25" fill="#1e3a8a"/><polygon points="141.5,23.25 159.5,32.25 141.5,41.25 123.5,32.25" fill="url(#bt)"/></g>
+   <g class="bar"><polygon points="92,76 110,85 110,149 92,140" fill="#3b7bf5"/><polygon points="110,85 128,76 128,140 110,149" fill="#24489e"/><polygon points="110,67 128,76 110,85 92,76" fill="url(#bt)"/></g>
+   <g class="bar"><polygon points="60.5,115.75 78.5,124.75 78.5,164.75 60.5,155.75" fill="#6b9cf7"/><polygon points="78.5,124.75 96.5,115.75 96.5,155.75 78.5,164.75" fill="#3559b0"/><polygon points="78.5,106.75 96.5,115.75 78.5,124.75 60.5,115.75" fill="url(#bt)"/></g>
+  </svg>
+  <h2 data-en="projects <em>&amp; work</em>">proyectos <em>y trabajos</em></h2>
+  <p data-en="Data, AI and automation. Built at university, at work and on my own.">Datos, IA y automatización. Hechos en la universidad, en la empresa y por mi cuenta.</p>
+ </div>
+</section>
+
+<style>
+.projs{padding-top:clamp(28px,4vw,56px)}
+.pgrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pc{border-radius:40px;padding:clamp(22px,3vw,34px) clamp(12px,1.6vw,18px) clamp(12px,1.6vw,18px);display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
+.pc:hover{box-shadow:0 40px 60px -40px #0007}
+.pc .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:0 clamp(8px,1.4vw,16px) clamp(18px,2.2vw,26px)}
+.pc h3{font-size:clamp(28px,3vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.ctx{font:300 clamp(17px,1.9vw,26px)/1.1 Montserrat,sans-serif;color:#7d7f88;white-space:nowrap;letter-spacing:-.02em}
+.sheet{flex:1;background:#fffffff2;border-radius:30px;padding:clamp(18px,2.4vw,30px)}
+.sheet .pills{justify-content:flex-start;margin:0 0 24px;gap:8px}
+.sheet .pill{font-size:14.5px;padding:5px 13px}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.items li{display:grid;grid-template-columns:66px minmax(0,1fr);gap:18px;align-items:start}
+.ibox{width:66px;height:66px;border-radius:16px;border:2.5px solid #a9c6f5;background:#fff;display:grid;place-items:center;color:#1e3a8a;box-shadow:0 10px 18px -12px #2563eb80;transition:transform .35s var(--ease),background .35s,color .35s,border-color .35s}
+.items li:hover .ibox{transform:rotate(-8deg) scale(1.08);background:var(--blue);color:#fff;border-color:var(--blue)}
+.ibox .ic{width:32px;height:32px;stroke-width:1.8}
+.items h4{font:700 clamp(17px,1.6vw,21px)/1.25 Montserrat,sans-serif;letter-spacing:-.02em;padding-bottom:8px;margin-bottom:8px;border-bottom:1.5px solid #e6e8ef}
+.items p{margin:0;color:#45474e;font-size:15.5px}
+.sky{background:linear-gradient(165deg,#d4e5ff,#f1f7ff 70%)}
+.paper{background:linear-gradient(165deg,#e9e7e1,#fbfaf7 70%)}
+.indigo{background:var(--blue)}.indigo h3,.indigo .ctx{color:#fff}
+.wide{grid-column:1/-1}
+.wide .items{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px}
+@media(max-width:1100px){.wide .items{grid-template-columns:1fr}}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.pc .hd{flex-direction:column-reverse;gap:6px}.ctx{font-size:15px}}
+</style>
+<section class="band projs">
+ <div class="pgrid">
+  <article class="pc sky rv">
+   <div class="hd"><h3 data-en="Data analysis">Análisis de datos</h3><span class="ctx">Python · SQL</span></div>
+   <div class="sheet">
+    <div class="pills"><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">scikit-learn</span><span class="pill">Tableau</span><span class="pill">Excel</span></div>
+    <ul class="items">
+     <li><span class="ibox"><svg class="ic"><use href="#i-bolt"/></svg></span><div><h4 data-en="Electricity price, hour by hour">Precio de la luz, hora a hora</h4><p data-en="25,512 hours of real data from Red Eléctrica and Open-Meteo, SQL analysis and a model that predicts tomorrow's price. Full case below.">25.512 horas de datos reales de Red Eléctrica y Open-Meteo, análisis en SQL y un modelo que predice el precio de mañana. Tienes el caso completo más abajo.</p></div></li>
+     <li><span class="ibox"><svg class="ic"><use href="#i-chart"/></svg></span><div><h4 data-en="TikTok across three airlines">TikTok de tres aerolíneas</h4><p data-en="I compared Lufthansa, Vueling and Qatar Airways with real data from their posts and a Tableau dashboard. Full case below.">Comparé Lufthansa, Vueling y Qatar Airways con datos reales de sus publicaciones y un dashboard en Tableau. Tienes el caso completo más abajo.</p></div></li>
+     <li><span class="ibox"><svg class="ic"><use href="#i-table"/></svg></span><div><h4 data-en="Automated Excel with Python">Excel automático con Python</h4><p data-en="A script that turns a monthly two-sheet Excel file into the final table, with no copy and paste.">Un script que convierte un Excel mensual de dos hojas en la tabla final, sin copiar y pegar.</p></div></li>
+     <li><span class="ibox"><svg class="ic"><use href="#i-down"/></svg></span><div><h4 data-en="Web data extraction">Extracción de datos web</h4><p data-en="I collect data from social networks and websites with Zeeschuimer and Apify, ready to analyse.">Saco datos de redes sociales y webs con Zeeschuimer y Apify para poder analizarlos.</p></div></li>
+    </ul>
+   </div>
+  </article>
+  <article class="pc indigo rv">
+   <div class="hd"><h3 data-en="AI &amp; automation">IA y automatización</h3><span class="ctx">Claude Code</span></div>
+   <div class="sheet">
+    <div class="pills"><span class="pill" data-en="AI agents">Agentes de IA</span><span class="pill">Claude Code</span><span class="pill">Apify</span><span class="pill">Mailchimp</span></div>
+    <ul class="items">
+     <li><span class="ibox"><svg class="ic"><use href="#i-bot"/></svg></span><div><h4 data-en="AI agent with Claude Code">Agente de IA con Claude Code</h4><p data-en="It finds companies on Google Maps and LinkedIn with Apify, organises the data and suggests how to approach each one.">Busca empresas en Google Maps y LinkedIn con Apify, ordena los datos y me propone cómo contactar con cada una.</p></div></li>
+     <li><span class="ibox"><svg class="ic"><use href="#i-sync"/></svg></span><div><h4 data-en="From the agent to Mailchimp">Del agente a Mailchimp</h4><p data-en="The contacts the agent finds go straight into a Mailchimp list, with no manual work.">Los contactos que encuentra el agente pasan a una lista de Mailchimp sin trabajo manual.</p></div></li>
+     <li><span class="ibox"><svg class="ic"><use href="#i-news"/></svg></span><div><h4 data-en="News web app">App web de noticias</h4><p data-en="A web app that previews news stories from the ACN agency.">Una web que muestra una vista previa de las noticias de la agencia ACN.</p></div></li>
+    </ul>
+   </div>
+  </article>
+  <article class="pc paper wide rv">
+   <div class="hd"><h3 data-en="Data applied to marketing">Datos aplicados al marketing</h3><span class="ctx">TCServi · UAB</span></div>
+   <div class="sheet">
+    <div class="pills"><span class="pill">Google Ads</span><span class="pill">Mailchimp</span><span class="pill">TikTok</span><span class="pill">Instagram</span></div>
+    <ul class="items">
+     <li><span class="ibox"><svg class="ic"><use href="#i-video"/></svg></span><div><h4 data-en="What makes a video go viral?">¿Qué hace viral un vídeo?</h4><p data-en="My final degree project: a real experiment on TikTok and Instagram with specialty coffee shops in Barcelona, analysing the results. Full case below.">Mi TFG: un experimento real en TikTok e Instagram con cafeterías de especialidad de Barcelona, analizando los resultados. Tienes el caso más abajo.</p></div></li>
+     <li><span class="ibox"><svg class="ic"><use href="#i-target"/></svg></span><div><h4 data-en="Google Ads for SMEs">Google Ads para pymes</h4><p data-en="Google Ads strategy for TCServi's Madrid office, aimed at SMEs interested in Business Central, with a phased website improvement plan.">Estrategia de Google Ads para la oficina de Madrid de TCServi, dirigida a pymes interesadas en Business Central, con un plan de mejora web por fases.</p></div></li>
+     <li><span class="ibox"><svg class="ic"><use href="#i-mail"/></svg></span><div><h4>Email marketing</h4><p data-en="Mailchimp campaigns for TCServi's clients and contacts.">Campañas en Mailchimp para los clientes y contactos de TCServi.</p></div></li>
+    </ul>
+   </div>
+  </article>
+ </div>
+</section>
+
+<style>
+.luz{padding-top:clamp(40px,6vw,96px);padding-bottom:clamp(20px,3vw,40px)}
+.luz h2{font-size:clamp(38px,5.4vw,80px);font-weight:800;letter-spacing:-.05em;margin:16px 0 14px;max-width:14em}
+.luz .lead{font-size:clamp(17px,1.4vw,19px);color:#3b3c42;max-width:64ch;margin:0}
+.luz .rv>.pill{white-space:normal}
+.lbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.lbtns .ic{width:16px;height:16px}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);margin-top:clamp(24px,3vw,40px)}
+.panel{background:#fff;border:1px solid #e7e5de;border-radius:24px;padding:clamp(18px,2.4vw,28px)}
+.panel h3{font-size:clamp(18px,1.6vw,21px);font-weight:700;letter-spacing:-.02em}
+.panel .sub2{font-size:14px;color:var(--mut);margin:4px 0 0}
+.hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:end;gap:3px;height:clamp(190px,21vw,270px);margin-top:38px;border-bottom:1.5px solid #dfe3ea}
+.hours i{display:block;border-radius:5px 5px 0 0;background:var(--tint);position:relative;transform-origin:50% 100%}
+.hours i.lo{background:var(--ac)}
+.hours i.hi{background:var(--deep)}
+.hours i b{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);font:700 13px Montserrat,sans-serif;white-space:nowrap;color:var(--ink)}
+.hx{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;margin-top:6px;font-size:11.5px;color:var(--mut);text-align:center}
+.hx span{visibility:hidden}
+.hx span:nth-child(3n+1){visibility:visible}
+.hleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13.5px;color:#3b3c42}
+.hleg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--c)}
+.luz .kpis{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.luz .kpi{display:flex;flex-direction:column;justify-content:center}
+.luz .kpi b{font-size:clamp(24px,2.3vw,32px)}
+.lrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(16px,2.4vw,28px)}
+.luz .bars2 .br{grid-template-columns:minmax(0,13em) minmax(0,1fr) auto}
+.luz .bars2 .br .fill{background:var(--tint)}
+.luz .bars2 .br.on .fill{background:var(--ac)}
+.luz .bars2 .br.on .t{font-weight:700}
+.luz .bars2 .br .t{white-space:normal;overflow:visible;line-height:1.25}
+.luz .bars2 h3+.sub2{margin-bottom:12px}
+.mtxt{font-size:15px;color:#3b3c42;margin:14px 0 0}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.dec div{border-radius:16px;padding:12px 14px;background:#f1f5fd}
+.dec div:first-child{background:var(--ac);color:#fff}
+.dec b{display:block;font:800 clamp(24px,2.4vw,32px)/1.1 Montserrat,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dec span{font-size:13.5px;line-height:1.3;opacity:.88}
+.ltools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:clamp(18px,2.4vw,28px)}
+.ltools strong{font:700 15px Montserrat,sans-serif;margin-right:4px}
+.ltools .pill{font-size:14.5px;padding:5px 13px}
+@supports (animation-timeline:view()){.hours i{animation:barup linear both;animation-timeline:view();animation-range:entry 5% cover 35%}}
+@media(max-width:900px){.lgrid,.lrow{grid-template-columns:1fr}}
+@media(max-width:560px){.luz .bars2 .br{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:8px}.hours,.hx{gap:2px}}
+</style>
+<section class="band luz" id="luz">
+ <div class="wrap">
+  <div class="rv">
+   <span class="pill" data-en="Personal project · Real data 2024–2026">Proyecto propio · Datos reales 2024–2026</span>
+   <h2 data-en="When is electricity cheapest?">¿Cuándo es más barata la luz?</h2>
+   <p class="lead" data-en="I downloaded 25,512 hours of Spanish electricity market prices (Red Eléctrica) and weather data (Open-Meteo), analysed them with SQL and trained a model that predicts tomorrow's price for every hour.">Descargué 25.512 horas de precios del mercado eléctrico español (Red Eléctrica) y del tiempo (Open-Meteo), las analicé con SQL y entrené un modelo que predice el precio de cada hora de mañana.</p>
+   <div class="lbtns">
+    <a class="btn or" href="https://carlesgallego.github.io/precio-luz-ia/" target="_blank" rel="noopener"><span data-en="See the dashboard">Ver el dashboard</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn ghost" href="https://github.com/CarlesGallego/precio-luz-ia" target="_blank" rel="noopener"><span data-en="See the code on GitHub">Ver el código en GitHub</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+   </div>
+  </div>
+  <div class="lgrid">
+   <div class="panel rv">
+    <h3 data-en="At 1 pm electricity costs almost 5 times less than at 9 pm">A la 1 del mediodía la luz cuesta casi 5 veces menos que a las 9 de la noche</h3>
+    <p class="sub2" data-en="Average market price by hour, €/MWh (last 12 months)">Precio medio del mercado por hora, €/MWh (últimos 12 meses)</p>
+    <div class="hours" role="img" aria-label="Precio medio por hora: 30 €/MWh a las 13 h y 146 €/MWh a las 21 h"><i class="" style="height:77.6%" title="0:00 · 116,5 €/MWh"></i><i class="" style="height:72.8%" title="1:00 · 109,3 €/MWh"></i><i class="" style="height:69.9%" title="2:00 · 104,9 €/MWh"></i><i class="" style="height:67.4%" title="3:00 · 101,1 €/MWh"></i><i class="" style="height:66.5%" title="4:00 · 99,8 €/MWh"></i><i class="" style="height:68.2%" title="5:00 · 102,4 €/MWh"></i><i class="" style="height:74.2%" title="6:00 · 111,3 €/MWh"></i><i class="hi" style="height:81.6%" title="7:00 · 122,3 €/MWh"></i><i class="" style="height:76.0%" title="8:00 · 114,0 €/MWh"></i><i class="" style="height:55.2%" title="9:00 · 82,9 €/MWh"></i><i class="" style="height:36.0%" title="10:00 · 53,9 €/MWh"></i><i class="lo" style="height:25.1%" title="11:00 · 37,7 €/MWh"></i><i class="lo" style="height:21.4%" title="12:00 · 32,1 €/MWh"></i><i class="lo" style="height:20.1%" title="13:00 · 30,2 €/MWh"><b>30 €</b></i><i class="lo" style="height:21.0%" title="14:00 · 31,4 €/MWh"></i><i class="lo" style="height:22.9%" title="15:00 · 34,3 €/MWh"></i><i class="lo" style="height:29.1%" title="16:00 · 43,7 €/MWh"></i><i class="" style="height:41.8%" title="17:00 · 62,7 €/MWh"></i><i class="" style="height:59.2%" title="18:00 · 88,8 €/MWh"></i><i class="hi" style="height:80.4%" title="19:00 · 120,6 €/MWh"></i><i class="hi" style="height:94.7%" title="20:00 · 142,0 €/MWh"></i><i class="hi" style="height:97.1%" title="21:00 · 145,6 €/MWh"><b>146 €</b></i><i class="hi" style="height:89.5%" title="22:00 · 134,2 €/MWh"></i><i class="hi" style="height:80.7%" title="23:00 · 121,0 €/MWh"></i></div>
+    <div class="hx" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span></div>
+    <div class="hleg"><span style="--c:var(--ac)" data-en="Cheap (under 45 €)">Barata (menos de 45 €)</span><span style="--c:var(--tint)" data-en="Medium">Media</span><span style="--c:var(--deep)" data-en="Expensive (over 120 €)">Cara (más de 120 €)</span></div>
+   </div>
+   <div class="kpis">
+    <div class="kpi hl"><b data-num="25512">25.512</b><span data-en="hours analysed">horas analizadas</span></div>
+    <div class="kpi"><b data-num="10.9" data-dec="1" data-suf="%">10,9%</b><span data-en="of hours at 0 € or less (last 12 months)">de las horas a 0 € o menos (últimos 12 meses)</span></div>
+    <div class="kpi"><b data-num="9" data-suf=" €">9 €</b><span data-en="per MWh on average on days with 70% or more renewables">por MWh de media los días con un 70% o más de renovables</span></div>
+    <div class="kpi"><b data-num="66.7" data-dec="1" data-suf="%">66,7%</b><span data-en="of test days the model picked one of the 3 cheapest hours (8 am – 11 pm)">de los días de prueba el modelo eligió una de las 3 horas más baratas (de 8 a 23 h)</span></div>
+   </div>
+  </div>
+  <div class="lrow">
+   <div class="panel bars2 rv">
+    <h3 data-en="More renewables, cheaper electricity">Más renovables, luz más barata</h3>
+    <p class="sub2" data-en="Average daily price by share of renewables, €/MWh (1,063 days, 2024–2026)">Precio medio diario según el % de renovables, €/MWh (1.063 días, 2024–2026)</p>
+    <div class="br"><span class="t">< 40%</span><span class="track2"><i class="fill" style="width:100.0%"></i></span><b class="v" data-num="139" data-suf=" €">139 €</b></div>
+    <div class="br"><span class="t">40–50%</span><span class="track2"><i class="fill" style="width:85.3%"></i></span><b class="v" data-num="119" data-suf=" €">119 €</b></div>
+    <div class="br"><span class="t">50–60%</span><span class="track2"><i class="fill" style="width:57.8%"></i></span><b class="v" data-num="81" data-suf=" €">81 €</b></div>
+    <div class="br"><span class="t">60–70%</span><span class="track2"><i class="fill" style="width:27.3%"></i></span><b class="v" data-num="38" data-suf=" €">38 €</b></div>
+    <div class="br on"><span class="t">≥ 70%</span><span class="track2"><i class="fill" style="width:6.5%"></i></span><b class="v" data-num="9" data-suf=" €">9 €</b></div>
+   </div>
+   <div class="panel bars2 rv">
+    <h3 data-en="The model">El modelo</h3>
+    <p class="sub2" data-en="Average error over the 90 test days, €/MWh (lower is better). Model: Gradient Boosting.">Error medio en los 90 días de prueba, €/MWh (menos es mejor). Modelo: Gradient Boosting.</p>
+    <div class="br on"><span class="t" data-en="My model">Mi modelo</span><span class="track2"><i class="fill" style="width:73.5%"></i></span><b class="v" data-num="37.6" data-dec="1" data-suf=" €">37,6 €</b></div>
+    <div class="br"><span class="t" data-en="Same as yesterday">Igual que ayer</span><span class="track2"><i class="fill" style="width:76.9%"></i></span><b class="v" data-num="39.4" data-dec="1" data-suf=" €">39,4 €</b></div>
+    <div class="br"><span class="t" data-en="Same as a week ago">Igual que hace una semana</span><span class="track2"><i class="fill" style="width:100.0%"></i></span><b class="v" data-num="51.2" data-dec="1" data-suf=" €">51,2 €</b></div>
+    <p class="mtxt" data-en="Predicting the exact price is hard, and the model only beats “same as yesterday” by a little. But it works for choosing the cheapest hour between 8 am and 11 pm. Average over the 90 days:">Acertar el precio exacto es difícil y el modelo solo mejora un poco a «igual que ayer». Pero para elegir la hora más barata entre las 8 y las 23 h sí funciona. Media de los 90 días:</p>
+    <div class="dec"><div><b data-num="60" data-suf=" €">60 €</b><span data-en="per MWh at the hour chosen by the model">por MWh en la hora que eligió el modelo</span></div><div><b data-num="240" data-suf=" €">240 €</b><span data-en="per MWh at 8 pm">por MWh a las 20 h</span></div></div>
+   </div>
+  </div>
+  <div class="ltools rv"><strong data-en="Tools:">Herramientas:</strong><span class="pill">Python</span><span class="pill">pandas</span><span class="pill">NumPy</span><span class="pill">SQL (SQLite)</span><span class="pill">scikit-learn</span><span class="pill" data-en="Red Eléctrica API">API de Red Eléctrica</span><span class="pill" data-en="Open-Meteo API">API de Open-Meteo</span><span class="pill">GitHub Pages</span></div>
+  <p class="foot" data-en="Wholesale market price (€/MWh), not the final bill. Limitations: it was tested with real weather, not the forecast, and it does not take gas prices or interconnections into account. Data from 1 Jan 2024 to 28 Nov 2026, downloaded on 5 December 2026.">Precio del mercado mayorista (€/MWh), no la factura final. Limitaciones: se probó con el tiempo real, no con la previsión, y no tiene en cuenta el precio del gas ni las interconexiones. Datos del 1 ene 2024 al 28 nov 2026, descargados el 5 de diciembre de 2026.</p>
+ </div>
+</section>
+
+<style>
+.case .intro{text-align:center;padding-bottom:clamp(28px,4vw,48px)}
+.case h2{font-size:clamp(38px,5.6vw,84px);font-weight:800;letter-spacing:-.05em;max-width:15em;margin:18px auto 0}
+.case .intro p{font-size:clamp(17px,1.5vw,20px);color:#3b3c42;max-width:62ch;margin:18px auto 0}
+.cband{background:var(--blue);color:#fff;padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(56px,6vw,88px);overflow:hidden}
+.cband .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.phones{position:relative;height:clamp(330px,38vw,520px)}
+.ph{position:absolute;bottom:8%;width:clamp(120px,14.5vw,210px);aspect-ratio:9/19;background:#111;border-radius:clamp(20px,2.4vw,34px);padding:clamp(5px,.7vw,9px);box-shadow:0 34px 50px -26px #000d}
+.ph:nth-child(1){left:3%;rotate:-11deg;--a:#2563eb;--b:#a9c8ff;animation:fl 6s ease-in-out infinite}
+.ph:nth-child(2){left:50%;translate:-50% 0;bottom:14%;z-index:2;--a:#2563eb;--b:#141414;animation:fl 6s 1s ease-in-out infinite}
+.ph:nth-child(3){right:3%;rotate:10deg;--a:#a9c8ff;--b:#141414;animation:fl 6s 2s ease-in-out infinite}
+@supports (animation-timeline:view()){
+.ph:nth-child(1){animation:fanL linear both,fl 6s ease-in-out infinite;animation-timeline:view(),auto;animation-range:entry 0% cover 45%,normal}
+.ph:nth-child(3){animation:fanR linear both,fl 6s 2s ease-in-out infinite;animation-timeline:view(),auto;animation-range:entry 0% cover 45%,normal}
+}
+@keyframes fl{50%{transform:translateY(-14px)}}
+@keyframes fanL{from{rotate:0deg;translate:70% 0}}
+@keyframes fanR{from{rotate:0deg;translate:-70% 0}}
+.scr{height:100%;border-radius:clamp(15px,1.8vw,26px);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.scr img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 10px 8px;font:700 clamp(10px,.95vw,13px)/1.2 Montserrat,sans-serif;color:var(--ink);white-space:nowrap}
+.bar i{width:16px;height:16px;border-radius:50%;background:var(--ac);flex:none}
+.g{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:0 3px 3px}
+.g span{border-radius:6px;position:relative;overflow:hidden}
+.g span:nth-child(1),.g span:nth-child(4){background:linear-gradient(160deg,color-mix(in srgb,var(--a) 35%,#fff),var(--a))}
+.g span:nth-child(2),.g span:nth-child(3){background:linear-gradient(160deg,color-mix(in srgb,var(--b) 35%,#fff),var(--b))}
+.g span::after{content:"";position:absolute;left:50%;top:50%;width:20%;aspect-ratio:1;translate:-40% -50%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);opacity:.9}
+.note{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:13px;color:#d6e6ff}
+.ctext h3{font-size:clamp(26px,2.6vw,38px);font-weight:800;letter-spacing:-.04em;margin-bottom:14px}
+.ctext ul{margin:0 0 clamp(26px,3vw,40px);padding:0;list-style:none;display:grid;gap:10px;font-size:clamp(16px,1.3vw,18px)}
+.ctext li{position:relative;padding-left:26px}
+.ctext li::before{content:"";position:absolute;left:0;top:.42em;width:13px;height:13px;background:var(--tint);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.cpills{display:flex;flex-wrap:wrap;gap:8px}
+.cpills .pill{background:transparent;border-color:#ffffffb3;color:#fff;transition:background .25s,color .25s}
+.cpills .pill:hover{background:#fff;color:var(--ac)}
+@media(max-width:900px){.cband .wrap{grid-template-columns:1fr}}
+</style>
+<section class="case" id="caso">
+ <div class="band intro rv">
+  <span class="pill" data-en="Featured case · Big Data, UAB 2026">Caso destacado · Big Data, UAB 2026</span>
+  <h2>TikTok: Lufthansa vs Vueling vs Qatar Airways</h2>
+  <p data-en="I wanted to know how three very different airlines use TikTok. I collected real data from their posts, cleaned it up and turned it into a dashboard to compare them.">Quería saber cómo usan TikTok tres aerolíneas con estilos muy distintos. Recogí datos reales de sus publicaciones, los ordené y los convertí en un dashboard para compararlas.</p>
+ </div>
+ <div class="cband">
+  <div class="wrap">
+   <div class="phones">
+    <div class="ph"><div class="scr"><img src="img/lufthansa.webp" alt="Perfil de Lufthansa en TikTok"></div></div>
+    <div class="ph"><div class="scr"><img src="img/vueling.webp" alt="Perfil de Vueling en TikTok"></div></div>
+    <div class="ph"><div class="scr"><img src="img/qatar.webp" alt="Perfil de Qatar Airways en TikTok"></div></div>
+    <small class="note" data-en="Real TikTok screenshots, December 2026">Capturas reales de TikTok, diciembre de 2026</small>
+   </div>
+   <div class="ctext">
+    <h3 data-en="Goal and what I did:">Objetivo y qué hice:</h3>
+    <ul>
+     <li data-en="Collected the post data from their TikTok accounts with Zeeschuimer.">Extraje los datos de sus publicaciones en TikTok con Zeeschuimer.</li>
+     <li data-en="Cleaned the dataset and prepared the metrics in Excel.">Limpié el dataset y preparé las métricas en Excel.</li>
+     <li data-en="Built a comparative dashboard in Tableau.">Construí un dashboard comparativo en Tableau.</li>
+     <li data-en="Presented the conclusions in a report and a slide deck.">Presenté las conclusiones en un informe y una presentación.</li>
+    </ul>
+    <h3 data-en="Tools">Herramientas</h3>
+    <div class="cpills"><span class="pill">Zeeschuimer</span><span class="pill">Excel</span><span class="pill">Tableau</span><span class="pill">PowerPoint</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.tfg{padding-top:clamp(56px,7vw,110px)}
+.tfg .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.tfg h2{font-size:clamp(38px,5.2vw,76px);font-weight:800;letter-spacing:-.05em;margin:16px 0 14px}
+.tfg .lead{font-size:clamp(17px,1.4vw,19px);color:#3b3c42;max-width:58ch;margin:0 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.kpi{background:#fff;border:1px solid #e7e5de;border-radius:18px;padding:14px 16px;transition:transform .3s var(--ease),box-shadow .3s}
+.kpi:hover{transform:translateY(-4px);box-shadow:0 16px 28px -20px #0007}
+.kpi b{display:block;font:800 clamp(24px,2.4vw,34px)/1.1 Montserrat,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:13.5px;line-height:1.3;color:var(--mut)}
+.kpi.hl{background:var(--ac);border-color:var(--ac);color:#fff}
+.kpi.hl span{color:#dbe8ff}
+.bars{background:#fff;border:1px solid #e7e5de;border-radius:22px;padding:20px 22px}
+.bars h3{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;align-items:center;margin:10px 0}
+.br .t{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track2{height:14px;border-radius:7px;background:#eaf2fd;overflow:hidden}
+.fill{display:block;height:100%;border-radius:7px;background:var(--tint);transform-origin:0 50%}
+.br:first-of-type .fill{background:var(--ac)}
+.br .v{font:700 14.5px Montserrat,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:3.4em}
+.avg{margin:14px 0 0;padding-top:12px;border-top:1px dashed #dfe3ea;font-size:14px;color:var(--mut)}
+.ins{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.ins li{position:relative;padding-left:26px;font-size:15.5px;color:#3b3c42}
+.ins li::before{content:"";position:absolute;left:0;top:.38em;width:14px;height:14px;background:var(--ac);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.foot{font-size:13px;color:var(--mut);margin:14px 0 0}
+.tph{position:relative;justify-self:center;width:min(100%,280px)}
+.tphone{aspect-ratio:9/19;background:#111;border-radius:40px;padding:10px;box-shadow:0 40px 60px -30px #000a;rotate:4deg;animation:fl 6s ease-in-out infinite}
+.tphone img{width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:30px}
+.chip{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border-radius:999px;padding:9px 14px;font:700 15px/1 Montserrat,sans-serif;white-space:nowrap;box-shadow:0 14px 28px -16px #000b}
+.chip b{font-variant-numeric:tabular-nums}
+.chip .ic{width:16px;height:16px;color:var(--tint)}
+.ch1{top:14%;left:-22%;animation:bob 4.4s ease-in-out infinite}
+.ch2{top:44%;right:-20%;animation:bob 5.2s .6s ease-in-out infinite}
+.ch3{bottom:16%;left:-16%;animation:bob 4.8s 1.2s ease-in-out infinite}
+.dq{grid-column:1/-1}
+.dq h3{font-size:clamp(26px,2.6vw,36px);font-weight:800;letter-spacing:-.04em}
+.dq .sub{color:var(--mut);margin:6px 0 18px}
+.dqg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.q{background:#fff;border:1px solid #e7e5de;border-radius:20px;padding:18px;transition:transform .3s var(--ease),box-shadow .3s}
+.q:hover{transform:translateY(-4px);box-shadow:0 16px 28px -20px #0007}
+.q .ic{width:28px;height:28px;color:var(--ac)}
+.q b{display:block;font:700 17px/1.25 Montserrat,sans-serif;letter-spacing:-.02em;margin:10px 0 6px}
+.q p{margin:0;font-size:15px;color:#45474e}
+@supports (animation-timeline:view()){
+.fill{animation:gx linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+.kpi{animation:pop2 linear both;animation-timeline:view();animation-range:entry 5% cover 25%}
+.kpi:nth-child(2){animation-range:entry 9% cover 29%}.kpi:nth-child(3){animation-range:entry 13% cover 33%}
+.kpi:nth-child(4){animation-range:entry 17% cover 37%}.kpi:nth-child(5){animation-range:entry 21% cover 41%}.kpi:nth-child(6){animation-range:entry 25% cover 45%}
+.ins li,.q{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.q:nth-child(2){animation-range:entry 5% cover 35%}.q:nth-child(3){animation-range:entry 10% cover 40%}.q:nth-child(4){animation-range:entry 15% cover 45%}
+}
+@keyframes gx{from{scale:0 1}}
+@keyframes pop2{from{opacity:0;scale:.6;translate:0 30px}}
+@media(max-width:1020px){.dqg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.tfg .wrap{grid-template-columns:1fr}.tph{order:-1;width:min(60%,230px)}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.br{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:8px}.dqg{grid-template-columns:1fr}.chip{font-size:13px;padding:7px 11px}.ch1{left:-30%}.ch2{right:-30%}.ch3{left:-26%}}
+</style>
+<section class="band tfg" id="tfg">
+ <div class="wrap">
+  <div class="rv">
+   <span class="pill" data-en="Case · Final degree project, UAB 2026">Caso · Trabajo de Fin de Grado, UAB 2026</span>
+   <h2><span data-en="What makes a video go viral?">¿Qué hace viral un vídeo?</span><svg class="dz" aria-hidden="true"><use href="#doo"/></svg></h2>
+   <p class="lead" data-en="For my final degree project I posted coffee-shop videos on TikTok and analysed their data to understand why one did far better than the rest.">Para mi TFG publiqué vídeos de cafeterías en TikTok y analicé sus datos para entender por qué uno funcionó mucho mejor que el resto.</p>
+   <div class="kpis">
+    <div class="kpi hl"><b data-num="9125">9.125</b><span data-en="views">visualizaciones</span></div>
+    <div class="kpi"><b data-num="3.3" data-dec="1" data-suf="%">3,3%</b><span data-en="engagement rate*">tasa de interacción*</span></div>
+    <div class="kpi"><b data-num="228">228</b><span data-en="likes">me gusta</span></div>
+    <div class="kpi"><b data-num="37">37</b><span data-en="shares">compartidos</span></div>
+    <div class="kpi"><b data-num="3.4" data-dec="1" data-suf=" s">3,4 s</b><span data-en="average watch time">tiempo medio de visualización</span></div>
+    <div class="kpi"><b data-num="13">13</b><span data-en="new followers">nuevos seguidores</span></div>
+   </div>
+   <div class="bars">
+    <h3 data-en="Views per video (4 coffee-shop videos)">Visualizaciones por vídeo (4 vídeos de cafeterías)</h3>
+    <div class="br"><span class="t">Cafetería Bridgerton</span><span class="track2"><i class="fill" style="width:100%"></i></span><b class="v" data-num="9125">9.125</b></div>
+    <div class="br"><span class="t">The Miners</span><span class="track2"><i class="fill" style="width:17.1%"></i></span><b class="v" data-num="1560">1.560</b></div>
+    <div class="br"><span class="t">Entropia</span><span class="track2"><i class="fill" style="width:7.3%"></i></span><b class="v" data-num="667">667</b></div>
+    <div class="br"><span class="t">Jaç Hi Fi Café</span><span class="track2"><i class="fill" style="width:5.4%"></i></span><b class="v" data-num="491">491</b></div>
+    <p class="avg" data-en="Mean: 2,961 views · Median: 1,114 views">Media: 2.961 visualizaciones · Mediana: 1.114 visualizaciones</p>
+   </div>
+   <ul class="ins">
+    <li data-en="One video brought in 77% of the views of these four, almost 6 times more than the next one.">Un solo vídeo se llevó el 77% de las visualizaciones de estos cuatro, casi 6 veces más que el siguiente.</li>
+    <li data-en="People watched 3.4 s on average and only 1.6% saw the whole video: the first seconds decide everything.">La gente lo vio 3,4 s de media y solo el 1,6% lo vio entero: los primeros segundos lo deciden todo.</li>
+   </ul>
+   <p class="foot" data-en="*(likes + comments + shares + saves) / views. TikTok analytics for the Cafetería Bridgerton video.">*(me gusta + comentarios + compartidos + guardados) / visualizaciones. Datos de TikTok del vídeo de Cafetería Bridgerton.</p>
+  </div>
+  <div class="tph">
+   <div class="tphone"><img src="img/tiktok-analisis.webp" alt="Análisis del vídeo en TikTok: 9.125 visualizaciones, 228 me gusta, 37 compartidos"></div>
+   <span class="chip ch1"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><b data-num="9125">9.125</b></span>
+   <span class="chip ch2"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><b data-num="228">228</b></span>
+   <span class="chip ch3"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><b data-num="37">37</b></span>
+  </div>
+  <div class="dq rv">
+   <h3 data-en="Data quality">Calidad del dato</h3>
+   <svg class="sq" aria-hidden="true"><use href="#squig"/></svg>
+   <p class="sub" data-en="What to keep in mind before drawing conclusions:">Lo que hay que tener en cuenta antes de sacar conclusiones:</p>
+   <div class="dqg">
+    <div class="q"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><b data-en="Official source">Fuente oficial</b><p data-en="TikTok analytics and profile data, from December 2026.">Datos de la analítica y del perfil de TikTok, de diciembre de 2026.</p></div>
+    <div class="q"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><b data-en="Small sample">Muestra pequeña</b><p data-en="Only 4 videos: the conclusions are a guide, not proof.">Solo 4 vídeos: las conclusiones son orientativas, no definitivas.</p></div>
+    <div class="q"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><b data-en="An outlier">Un valor atípico</b><p data-en="Bridgerton pushes the mean up to 2,961 views; the median (1,114) reflects a typical video better.">Bridgerton sube la media a 2.961 visualizaciones; la mediana (1.114) refleja mejor un vídeo normal.</p></div>
+    <div class="q"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><b data-en="Cumulative views">Visualizaciones acumuladas</b><p data-en="Older videos have had more time to add views; the fair comparison is the same number of days after posting.">Los vídeos más antiguos han tenido más tiempo para sumar visualizaciones; lo justo es comparar los mismos días tras publicar.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.r2c{margin:-14px 0;z-index:4}
+.r2{background:var(--tint);transform:rotate(1.6deg)}
+.r2 .track{animation-direction:reverse;animation-duration:34s}
+.r2 .track span{font-size:clamp(22px,2.8vw,40px)}
+.r2 .track i{color:var(--ink)}
+.contact{background:var(--dark);color:#fff;padding-top:clamp(70px,8vw,124px)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.contact .huge{font-size:clamp(54px,6.6vw,100px)}
+.contact h2 i{font-style:normal;color:var(--tint)}
+.contact .dzl{stroke:var(--tint)}
+.contact p{color:#cfcfcf;font-size:clamp(17px,1.5vw,20px);max-width:44ch;margin:20px 0 0}
+.mailbox{background:#ffffff0f;border:1.5px solid #ffffff2b;border-radius:30px;padding:clamp(22px,3vw,32px)}
+.mailbox small{display:block;font:700 13px Montserrat,sans-serif;color:var(--tint)}
+.mailbox .m{display:block;font:700 clamp(15px,4vw,26px)/1.25 Montserrat,sans-serif;margin:6px 0 20px;text-decoration:none;overflow-wrap:anywhere}
+.mailbox .m:hover{color:var(--tint)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.mailbox .loc{display:flex;align-items:center;gap:8px;margin:18px 0 0;color:#bdbdbd;font-size:15px}
+footer{background:var(--dark);color:#8f8f95;border-top:1px solid #ffffff17;padding:22px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<div class="rclip r2c"><div class="ribbon r2" aria-hidden="true"><div class="track">
+ <span>Open to work<i class="sp"></i>Data Analyst<i class="sp"></i>Barcelona<i class="sp"></i>Python<i class="sp"></i>SQL<i class="sp"></i>Power BI<i class="sp"></i>AI<i class="sp"></i></span>
+ <span>Open to work<i class="sp"></i>Data Analyst<i class="sp"></i>Barcelona<i class="sp"></i>Python<i class="sp"></i>SQL<i class="sp"></i>Power BI<i class="sp"></i>AI<i class="sp"></i></span>
+</div></div></div>
+<section class="band contact" id="contacto">
+ <div class="wrap">
+  <div class="rv">
+   <h2 class="huge"><span data-en="shall we talk<i>?</i>">¿hablamos<i>?</i></span><svg class="dz dzl" aria-hidden="true"><use href="#doo"/></svg></h2>
+   <p data-en="I'm looking for a junior Data Analyst role or an internship in the Barcelona area. I'd love to walk you through my projects.">Busco un puesto de Data Analyst junior o prácticas en la zona de Barcelona. Me encantará enseñarte mis proyectos.</p>
+  </div>
+  <div class="mailbox rv">
+   <small>Email</small>
+   <a class="m" href="mailto:carlesgallegopalomo@gmail.com">carlesgallegopalomo@gmail.com</a>
+   <div class="row">
+    <a class="btn or" href="mailto:carlesgallegopalomo@gmail.com" data-en="Write to me">Escríbeme</a>
+    <button class="btn white" type="button" id="copy" data-en="Copy email">Copiar email</button>
+   </div>
+   <p class="loc"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Barcelona</p>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Carles Gallego Palomo</span><span data-en="Made with HTML, CSS and a bit of AI">Hecho con HTML, CSS y un poco de IA</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad=n=>String(n).padStart(2,'0');
+
+const els=$$('[data-en]');
+els.forEach(e=>{e.dataset.es=e.innerHTML});
+const nums=$$('[data-num]');
+const fmtN=(n,d)=>new Intl.NumberFormat(root.lang==='en'?'en-US':'de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const paint=(el,v)=>{el.textContent=fmtN(v,+(el.dataset.dec||0))+(el.dataset.suf||'')};
+const renderNums=()=>nums.forEach(el=>{if(!el.dataset.busy)paint(el,+el.dataset.num)});
+const bES=$('#l-es'),bEN=$('#l-en');
+const setLang=l=>{
+ els.forEach(e=>{e.innerHTML=l==='en'?e.dataset.en:e.dataset.es});
+ root.lang=l;
+ renderNums();
+ bES.setAttribute('aria-pressed',String(l==='es'));
+ bEN.setAttribute('aria-pressed',String(l==='en'));
+ try{localStorage.setItem('cg-lang',l)}catch(_){}
+};
+bES.addEventListener('click',()=>setLang('es'));
+bEN.addEventListener('click',()=>setLang('en'));
+let saved='es';try{saved=localStorage.getItem('cg-lang')||'es'}catch(_){}
+if(saved==='en')setLang('en');
+
+const pics=$$('img.me');
+const showPhoto=()=>root.classList.add('has-photo');
+pics.forEach(i=>{if(i.complete&&i.naturalWidth>0)showPhoto();else i.addEventListener('load',showPhoto)});
+const inp=$('#photo-in');
+inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];if(!f)return;const u=URL.createObjectURL(f);pics.forEach(i=>{i.src=u})});
+
+const nItems=$$('.items li').length,nTools=$$('.tg li').length;
+$$('[data-count]').forEach(e=>{e.textContent=pad(e.dataset.count==='tools'?nTools:nItems)});
+
+if(!reduce&&'IntersectionObserver' in window){
+ const counter=new IntersectionObserver(list=>{list.forEach(en=>{
+  if(!en.isIntersecting)return;
+  counter.unobserve(en.target);
+  const el=en.target,end=parseInt(el.textContent,10)||0,t0=performance.now(),d=1300;
+  const step=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=pad(Math.round(end*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+ })},{threshold:.6});
+ $$('.stats b,.num').forEach(n=>counter.observe(n));
+ const numIO=new IntersectionObserver(list=>{list.forEach(en=>{
+  if(!en.isIntersecting)return;
+  numIO.unobserve(en.target);
+  const el=en.target,end=+el.dataset.num,dec=!!el.dataset.dec,t0=performance.now(),d=1400;
+  el.dataset.busy='1';
+  const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);paint(el,k<1?(dec?end*e:Math.round(end*e)):end);if(k<1)requestAnimationFrame(step);else delete el.dataset.busy};
+  requestAnimationFrame(step);
+ })},{threshold:.6});
+ nums.forEach(n=>numIO.observe(n));
+}
+
+if(!reduce&&matchMedia('(pointer:fine)').matches){
+ $$('.pc').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(1000px) rotateX('+(-y*5).toFixed(2)+'deg) rotateY('+(x*6).toFixed(2)+'deg) translateY(-6px)'});
+  c.addEventListener('pointerleave',()=>{c.style.transform=''});
+ });
+}
+
+const cp=$('#copy');
+cp.addEventListener('click',async()=>{
+ const en=root.lang==='en';
+ try{await navigator.clipboard.writeText('carlesgallegopalomo@gmail.com');cp.textContent=en?'Copied!':'¡Copiado!'}
+ catch(_){cp.textContent=en?'Select it above':'Selecciónalo arriba'}
+ setTimeout(()=>{cp.innerHTML=en?cp.dataset.en:cp.dataset.es},2000);
+});
+}
+</script>
+</body>
+</html>
